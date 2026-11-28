@@ -1,5 +1,96 @@
 #### study_log (FY26)
 ----
+
+<details><summary>Python_study </summary>
+
+2026-11-28
+- Python 3.15をインストールし、venvで環境を作り直した（VS Code）
+- Python3.15.2公式チュートリアル 2章〜4章（passまで）
+- https://docs.python.org/ja/3/tutorial/
+- for〜elseでつまずく。elseはifではなくforに付いて、breakせずにループが終わったときにだけ動く
+```
+>>> range(5) # 5個の値を生成し長さ5のインデクスとなる
+0,1,2,3,4
+>>> list(range(2,5)) #5のインデクスの中で2から最後まで
+[2,3,4]
+>>> list(range(0,10,3)) #10のインデクスの中で0から最後まで3飛びで
+[0,3,6,9]
+```
+
+Python prime number
+```
+for n in range(2, 10):
+    for x in range(2, n):
+        if n % x == 0:
+            print(n, 'equals', x, '*', n//x)
+            break
+    else:
+        # 因数が見つからないとループは最後まで実行される
+        print(n, 'is a prime number')
+```
+
+| # | トレース | 判定 | n | x | n % x | range(2,10) | print |
+|---|---|---|---|---|---|---|---|
+| 1 | for n in range(2,10): |   | 2 |   |   | 2,3,4,5,6,7,8,9 |   |
+| 2 | for x in range(2,n): |   |   | '' |   |   |   |
+| 3 | else: |   |   |   |   |   |   |
+| 4 | print(n, 'is a prime number') |   |   |   |   |   | 2 is a prime number |
+| 5 | for n in range(2,10): |   | 3 |   |   |   |   |
+| 6 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 7 | if n % x == 0: | false |   |   | 1 |   |   |
+| 8 | for x in range(2,n): |   |   | '' |   |   |   |
+| 9 | else: |   |   |   |   |   |   |
+| 10 | print(n, 'is a prime number') |   |   |   |   |   | 3 is a prime number |
+| 11 | for n in range(2,10): |   | 4 |   |   |   |   |
+| 12 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 13 | if n % x == 0: | true |   |   | 0 |   |   |
+| 14 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 4 equals 2 * 2 |
+| 15 | break |   |   |   |   |   |   |
+| 16 | for n in range(2,10): |   | 5 |   |   |   |   |
+| 17 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 18 | if n % x == 0: | false |   |   | 1 |   |   |
+| 19 | for x in range(2,n): |   |   | 3 |   |   |   |
+| 20 | if n % x == 0: | false |   |   | 2 |   |   |
+| 21 | for x in range(2,n): |   |   | 4 |   |   |   |
+| 22 | if n % x == 0: | false |   |   | 1 |   |   |
+| 23 | for x in range(2,n): |   |   | '' |   |   |   |
+| 24 | else: |   |   |   |   |   |   |
+| 25 | print(n, 'is a prime number') |   |   |   |   |   | 5 is a prime number |
+| 26 | for n in range(2,10): |   | 6 |   |   |   |   |
+| 27 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 28 | if n % x == 0: | true |   |   | 0 |   |   |
+| 29 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 6 equals 2 * 3 |
+| 30 | break |   |   |   |   |   |   |
+| 31 | for n in range(2,10): |   | 7 |   |   |   |   |
+| 32 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 33 | if n % x == 0: | false |   |   | 1 |   |   |
+| 34 | for x in range(2,n): |   |   | 3 |   |   |   |
+| 35 | if n % x == 0: | false |   |   | 1 |   |   |
+| 36 | for x in range(2,n): |   |   | 4 |   |   |   |
+| 37 | if n % x == 0: | false |   |   | 3 |   |   |
+| 38 | for x in range(2,n): |   |   | 5 |   |   |   |
+| 39 | if n % x == 0: | false |   |   | 2 |   |   |
+| 40 | for x in range(2,n): |   |   | 6 |   |   |   |
+| 41 | if n % x == 0: | false |   |   | 1 |   |   |
+| 42 | for x in range(2,n): |   |   | '' |   |   |   |
+| 43 | else: |   |   |   |   |   |   |
+| 44 | print(n, 'is a prime number') |   |   |   |   |   | 7 is a prime number |
+| 45 | for n in range(2,10): |   | 8 |   |   |   |   |
+| 46 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 47 | if n % x == 0: | true |   |   | 0 |   |   |
+| 48 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 8 equals 2 * 4 |
+| 49 | break |   |   |   |   |   |   |
+| 50 | for n in range(2,10): |   | 9 |   |   |   |   |
+| 51 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 52 | if n % x == 0: | false |   |   | 1 |   |   |
+| 53 | for x in range(2,n): |   |   | 3 |   |   |   |
+| 54 | if n % x == 0: | true |   |   | 0 |   |   |
+| 55 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 9 equals 3 * 3 |
+| 56 | break |   |   |   |   |   |   |
+
+
+</details>
+
 応用情報技術者試験対策
 
 前期結果：科目A_11/4：57.5/100
