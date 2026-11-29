@@ -1,6 +1,12 @@
 #### study_log (FY26)
 ----
 
+<details><summary>Java_Gold_study </summary>
+
+[学習ノートPages](https://wedsiamang.github.io/Java_Gold_Notes/#/)
+
+</details>
+
 <details><summary>Python_study </summary>
 
 2026-11-28
@@ -16,82 +22,11 @@
 >>> list(range(0,10,3)) #10のインデクスの中で0から最後まで3飛びで
 [0,3,6,9]
 ```
-
-Python prime number
-```
-for n in range(2, 10):
-    for x in range(2, n):
-        if n % x == 0:
-            print(n, 'equals', x, '*', n//x)
-            break
-    else:
-        # 因数が見つからないとループは最後まで実行される
-        print(n, 'is a prime number')
-```
-
-| # | トレース | 判定 | n | x | n % x | range(2,10) | print |
-|---|---|---|---|---|---|---|---|
-| 1 | for n in range(2,10): |   | 2 |   |   | 2,3,4,5,6,7,8,9 |   |
-| 2 | for x in range(2,n): |   |   | '' |   |   |   |
-| 3 | else: |   |   |   |   |   |   |
-| 4 | print(n, 'is a prime number') |   |   |   |   |   | 2 is a prime number |
-| 5 | for n in range(2,10): |   | 3 |   |   |   |   |
-| 6 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 7 | if n % x == 0: | false |   |   | 1 |   |   |
-| 8 | for x in range(2,n): |   |   | '' |   |   |   |
-| 9 | else: |   |   |   |   |   |   |
-| 10 | print(n, 'is a prime number') |   |   |   |   |   | 3 is a prime number |
-| 11 | for n in range(2,10): |   | 4 |   |   |   |   |
-| 12 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 13 | if n % x == 0: | true |   |   | 0 |   |   |
-| 14 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 4 equals 2 * 2 |
-| 15 | break |   |   |   |   |   |   |
-| 16 | for n in range(2,10): |   | 5 |   |   |   |   |
-| 17 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 18 | if n % x == 0: | false |   |   | 1 |   |   |
-| 19 | for x in range(2,n): |   |   | 3 |   |   |   |
-| 20 | if n % x == 0: | false |   |   | 2 |   |   |
-| 21 | for x in range(2,n): |   |   | 4 |   |   |   |
-| 22 | if n % x == 0: | false |   |   | 1 |   |   |
-| 23 | for x in range(2,n): |   |   | '' |   |   |   |
-| 24 | else: |   |   |   |   |   |   |
-| 25 | print(n, 'is a prime number') |   |   |   |   |   | 5 is a prime number |
-| 26 | for n in range(2,10): |   | 6 |   |   |   |   |
-| 27 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 28 | if n % x == 0: | true |   |   | 0 |   |   |
-| 29 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 6 equals 2 * 3 |
-| 30 | break |   |   |   |   |   |   |
-| 31 | for n in range(2,10): |   | 7 |   |   |   |   |
-| 32 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 33 | if n % x == 0: | false |   |   | 1 |   |   |
-| 34 | for x in range(2,n): |   |   | 3 |   |   |   |
-| 35 | if n % x == 0: | false |   |   | 1 |   |   |
-| 36 | for x in range(2,n): |   |   | 4 |   |   |   |
-| 37 | if n % x == 0: | false |   |   | 3 |   |   |
-| 38 | for x in range(2,n): |   |   | 5 |   |   |   |
-| 39 | if n % x == 0: | false |   |   | 2 |   |   |
-| 40 | for x in range(2,n): |   |   | 6 |   |   |   |
-| 41 | if n % x == 0: | false |   |   | 1 |   |   |
-| 42 | for x in range(2,n): |   |   | '' |   |   |   |
-| 43 | else: |   |   |   |   |   |   |
-| 44 | print(n, 'is a prime number') |   |   |   |   |   | 7 is a prime number |
-| 45 | for n in range(2,10): |   | 8 |   |   |   |   |
-| 46 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 47 | if n % x == 0: | true |   |   | 0 |   |   |
-| 48 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 8 equals 2 * 4 |
-| 49 | break |   |   |   |   |   |   |
-| 50 | for n in range(2,10): |   | 9 |   |   |   |   |
-| 51 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 52 | if n % x == 0: | false |   |   | 1 |   |   |
-| 53 | for x in range(2,n): |   |   | 3 |   |   |   |
-| 54 | if n % x == 0: | true |   |   | 0 |   |   |
-| 55 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 9 equals 3 * 3 |
-| 56 | break |   |   |   |   |   |   |
-
+[Python prime number trace](/trace.md)
 
 </details>
 
-応用情報技術者試験対策
+<details><summary>応用情報技術者試験対策 </summary>
 
 前期結果：科目A_11/4：57.5/100
 
@@ -254,6 +189,8 @@ AP_Bと重複しない項目のみ [ 6 / 6 ]
 |45|ストラテジ|8.|||
 |46|サービスマネジメント|1.サービスマネジメントプロセス|done|9/28|
 |47|サービスマネジメント|2.サービスの運用|done|9/28|
+
+</details>
 
 </details>
 
@@ -470,14 +407,13 @@ VS Code (Remote-SSH) ──edit──▶ Markdown in OrbStack Ubuntu (Mac's /Use
 
 </details>
 
-##### 2026/08/31
+<details><summary>基本情報技術者試験対策</summary>
 
-<details><summary>基本情報技術者受験結果</summary>
+##### 2026/08/31
+基本情報技術者受験結果
 
 - 科目A：685
 - 科目B：625
-
-</details>
 
 ##### 2026/08/30
 
@@ -701,6 +637,169 @@ VS Code (Remote-SSH) ──edit──▶ Markdown in OrbStack Ubuntu (Mac's /Use
 |テクノロジ|44.6%|
 |マネジメント|88.9%|
 |ストラテジ|70.0% |
+
+</details>
+
+##### 2026/08/06 · FE 科目B
+
+<details><summary>📕 FE 科目B ・ 6問</summary>
+
+`███████░░░` 67%　4/6問 · 47分
+
+| 教材 | パーフェクトラーニング技術評論社06 / 3_対策問題①_B |
+|---|---|
+| 分野 | アルゴリズム |
+| 最長 | アルゴリズム No.5（16分） |
+| 誤答 | アルゴリズム No.5 , 7 |
+
+</details>
+
+##### 2026/08/04 · FE 科目B
+
+<details><summary>📕 FE 科目B ・ 18問</summary>
+
+`█████████░` 89%　16/18問 · 1時間23分
+
+| 教材 | 確認テスト / 2_サンプル問題_B |
+|---|---|
+| 分野 | アルゴリズム, セキュリティ |
+| 最長 | アルゴリズム No.9（7分） |
+| 誤答 | アルゴリズム No.16, 17 |
+
+</details>
+
+##### 📅 2026/08/04
+
+<details><summary>FE_B</summary>
+
+📗 基本情報テキスト：パーフェクトラーニング技術評論社06  
+✏️ 解いた問題数：18問  
+🔢 2_サンプル問題_B  
+🎨 カテゴリー：アルゴリズム , セキュリティ  
+🕰️ 解答時間合計：-613656:56:09  
+⭕️ 正答率：88.89%  
+⚠️ 最長解答問題：【アルゴリズム】No.9 ／ 00:07:00  
+❌ 間違えた問題：【アルゴリズム , セキュリティ】No.16 , 17
+
+</details>
+
+##### 📅 2026/08/03
+
+<details><summary>FE_B</summary>
+
+📗 基本情報テキスト：パーフェクトラーニング技術評論社06  
+✏️ 解いた問題数：2問  
+🔢 2_サンプル問題_B  
+🎨 カテゴリー：アルゴリズム  
+🕰️ 解答時間合計：00:00:52  
+⭕️ 正答率：100.00%  
+⚠️ 最長解答問題：【アルゴリズム】No.1 ／ 00:00:50  
+❌ 間違えた問題：【】No.
+
+</details>
+
+##### 📅 2026/08/02 
+
+<details><summary>FE_A</summary>
+
+- 大原科目A: 57%
+  - テクノロジ
+    - ユーザーインタフェース 9/12
+    - マルチメディア 14/20
+    - ネットワーク 38/77
+
+</details>
+
+##### 📅 2026/08/01.   
+
+<details><summary>FE_B</summary>
+
+📗　基本情報テキスト：パーフェクトラーニング技術評論社06.    
+✏️　解いた問題数：20問.    
+🔢　1_令和5年度_B.   
+🎨　カテゴリー：アルゴリズム , セキュリティ.   
+🕰️　解答時間合計：02:42:15.    
+⭕️　正答率：100.00%.   
+⚠️　最長解答問題：【アルゴリズム】No.16　／　00:38:02.   
+❌　間違えた問題：【】No.     
+Sent from AppSheet.   
+
+</details>
+
+##### 📅 2026/07/14
+
+<details><summary>FE_A_B</summary>
+
+- FE_演習
+    - | FE旧午後 H29秋問1(セキュリティ) |  40% | 30分 
+    - | trace | R7年　問5 | 理論度数 | 30分 
+    - | FE_A | 大原問題集 | ストラテジ |  15問 40%  
+
+</details>
+
+##### 📅 2026/07/13
+
+<details><summary>FE_A_B</summary>
+
+- FE_演習
+    - | FE旧午後 H30春問1(セキュリティ) |  80% | 30分 
+    - | trace | サンプル2　問5 | 文字の連接確率(バイグラム) | 40分 
+    - | FE_A | 大原問題集 | マネジメント |  50問 74%  
+
+</details>
+
+##### 📅 2026/07/09  
+
+<details><summary>FE_A_B</summary>
+
+- FE_演習
+    - | FE旧午後 R1秋問1(セキュリティ) |  75% | 20分 
+    - | trace | サンプル　問6 | ビット列の反転 | 70分 
+    - | FE_A | 過去問道場 |  10問  
+
+</details>
+
+##### 📅 2026/07/08  
+
+<details><summary>FE_A_B</summary>
+
+- FE_演習
+    - | FE旧午後 H28春問1(セキュリティ) |  60% | 30分 
+    - | trace | 令和5年　問1 | 素数列挙 | 90分 
+    - | FE_A | 過去問道場 |  20問  
+
+</details>
+
+##### 📅 2026/07/07  
+
+<details><summary>FE_A_B</summary>
+
+- FE_演習
+    - | FE旧午後 H21春問4(セキュリティ) |  50% | 30分 
+    - | trace | 令和6年　問2 | 2進数文字列から10進数への変換 | 25分 
+    - | FE_A | 過去問道場 |  50問  
+
+</details>
+
+##### 📅 2026/07/06  
+
+<details><summary>FE_A_B</summary>
+
+- FE_演習
+    - | FE旧午後 H26秋問1(セキュリティ) | 5/5 (100%) | 50分 
+    - | trace | 令和6年　問3 | 隣接行列 | 20分 
+    - | FE_A | 過去問道場 |  50問  
+
+</details>
+
+
+</details>
+
+<details><summary>develop</summary>
+2026/07/27
+- spring-boot slackbotをAIで学習開発
+    - [RoomBooking_slack_bot](https://github.com/wedsiamang/RoomBooking_slack_bot/tree/main)
+        -  Slack WF Builder からのフォーム送信データをspring-bootでh2dbのデータと照合し、ルールに添い判定結果をスレッドに返信する申請系bot
 
 </details>
 
@@ -1044,75 +1143,6 @@ commit & push as bot
 
 </details>
 
-##### 2026/08/06 · FE 科目B
-
-<details><summary>📕 FE 科目B ・ 6問</summary>
-
-`███████░░░` 67%　4/6問 · 47分
-
-| 教材 | パーフェクトラーニング技術評論社06 / 3_対策問題①_B |
-|---|---|
-| 分野 | アルゴリズム |
-| 最長 | アルゴリズム No.5（16分） |
-| 誤答 | アルゴリズム No.5 , 7 |
-
-</details>
-
-##### 2026/08/04 · FE 科目B
-
-<details><summary>📕 FE 科目B ・ 18問</summary>
-
-`█████████░` 89%　16/18問 · 1時間23分
-
-| 教材 | 確認テスト / 2_サンプル問題_B |
-|---|---|
-| 分野 | アルゴリズム, セキュリティ |
-| 最長 | アルゴリズム No.9（7分） |
-| 誤答 | アルゴリズム No.16, 17 |
-
-</details>
-
-##### 📅 2026/08/04
-
-<details><summary>FE_B</summary>
-
-📗 基本情報テキスト：パーフェクトラーニング技術評論社06  
-✏️ 解いた問題数：18問  
-🔢 2_サンプル問題_B  
-🎨 カテゴリー：アルゴリズム , セキュリティ  
-🕰️ 解答時間合計：-613656:56:09  
-⭕️ 正答率：88.89%  
-⚠️ 最長解答問題：【アルゴリズム】No.9 ／ 00:07:00  
-❌ 間違えた問題：【アルゴリズム , セキュリティ】No.16 , 17
-
-</details>
-
-##### 📅 2026/08/03
-
-<details><summary>FE_B</summary>
-
-📗 基本情報テキスト：パーフェクトラーニング技術評論社06  
-✏️ 解いた問題数：2問  
-🔢 2_サンプル問題_B  
-🎨 カテゴリー：アルゴリズム  
-🕰️ 解答時間合計：00:00:52  
-⭕️ 正答率：100.00%  
-⚠️ 最長解答問題：【アルゴリズム】No.1 ／ 00:00:50  
-❌ 間違えた問題：【】No.
-
-</details>
-
-##### 📅 2026/08/02 
-
-<details><summary>FE_A</summary>
-
-- 大原科目A: 57%
-  - テクノロジ
-    - ユーザーインタフェース 9/12
-    - マルチメディア 14/20
-    - ネットワーク 38/77
-
-</details>
 
 > [!TIP]
 > **About Contribution graph**.  
@@ -1354,95 +1384,5 @@ If the author shows `studylog@local.invalid`, that commit won't appear on your g
 
 </details>
 
-##### 📅 2026/08/01.   
 
-<details><summary>FE_B</summary>
-
-📗　基本情報テキスト：パーフェクトラーニング技術評論社06.    
-✏️　解いた問題数：20問.    
-🔢　1_令和5年度_B.   
-🎨　カテゴリー：アルゴリズム , セキュリティ.   
-🕰️　解答時間合計：02:42:15.    
-⭕️　正答率：100.00%.   
-⚠️　最長解答問題：【アルゴリズム】No.16　／　00:38:02.   
-❌　間違えた問題：【】No.     
-Sent from AppSheet.   
-
-</details>
-
-##### 📅 ~2026/07/27
-
-<details><summary>develop</summary>
-
-- spring-boot slackbotをAIで学習開発
-    - [RoomBooking_slack_bot](https://github.com/wedsiamang/RoomBooking_slack_bot/tree/main)
-        -  Slack WF Builder からのフォーム送信データをspring-bootでh2dbのデータと照合し、ルールに添い判定結果をスレッドに返信する申請系bot
-
-</details>
-
-##### 📅 2026/07/14
-
-<details><summary>FE_A_B</summary>
-
-- FE_演習
-    - | FE旧午後 H29秋問1(セキュリティ) |  40% | 30分 
-    - | trace | R7年　問5 | 理論度数 | 30分 
-    - | FE_A | 大原問題集 | ストラテジ |  15問 40%  
-
-</details>
-
-##### 📅 2026/07/13
-
-<details><summary>FE_A_B</summary>
-
-- FE_演習
-    - | FE旧午後 H30春問1(セキュリティ) |  80% | 30分 
-    - | trace | サンプル2　問5 | 文字の連接確率(バイグラム) | 40分 
-    - | FE_A | 大原問題集 | マネジメント |  50問 74%  
-
-</details>
-
-##### 📅 2026/07/09  
-
-<details><summary>FE_A_B</summary>
-
-- FE_演習
-    - | FE旧午後 R1秋問1(セキュリティ) |  75% | 20分 
-    - | trace | サンプル　問6 | ビット列の反転 | 70分 
-    - | FE_A | 過去問道場 |  10問  
-
-</details>
-
-##### 📅 2026/07/08  
-
-<details><summary>FE_A_B</summary>
-
-- FE_演習
-    - | FE旧午後 H28春問1(セキュリティ) |  60% | 30分 
-    - | trace | 令和5年　問1 | 素数列挙 | 90分 
-    - | FE_A | 過去問道場 |  20問  
-
-</details>
-
-##### 📅 2026/07/07  
-
-<details><summary>FE_A_B</summary>
-
-- FE_演習
-    - | FE旧午後 H21春問4(セキュリティ) |  50% | 30分 
-    - | trace | 令和6年　問2 | 2進数文字列から10進数への変換 | 25分 
-    - | FE_A | 過去問道場 |  50問  
-
-</details>
-
-##### 📅 2026/07/06  
-
-<details><summary>FE_A_B</summary>
-
-- FE_演習
-    - | FE旧午後 H26秋問1(セキュリティ) | 5/5 (100%) | 50分 
-    - | trace | 令和6年　問3 | 隣接行列 | 20分 
-    - | FE_A | 過去問道場 |  50問  
-
-</details>
 
