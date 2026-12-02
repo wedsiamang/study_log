@@ -1,79 +1,6 @@
 ### Trace
 
-<details><summary>Python prime numbers</summary>
 
-Pythonチュートリアル4章 for-else
-```
-for n in range(2, 10):
-    for x in range(2, n):
-        if n % x == 0:
-            print(n, 'equals', x, '*', n//x)
-            break
-    else:
-        # 因数が見つからないとループは最後まで実行される
-        print(n, 'is a prime number')
-```
-
-| # | トレース | 判定 | n | x | n % x | range(2,10) | print |
-|---|---|---|---|---|---|---|---|
-| 1 | for n in range(2,10): |   | 2 |   |   | 2,3,4,5,6,7,8,9 |   |
-| 2 | for x in range(2,n): |   |   | '' |   |   |   |
-| 3 | else: |   |   |   |   |   |   |
-| 4 | print(n, 'is a prime number') |   |   |   |   |   | 2 is a prime number |
-| 5 | for n in range(2,10): |   | 3 |   |   |   |   |
-| 6 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 7 | if n % x == 0: | false |   |   | 1 |   |   |
-| 8 | for x in range(2,n): |   |   | '' |   |   |   |
-| 9 | else: |   |   |   |   |   |   |
-| 10 | print(n, 'is a prime number') |   |   |   |   |   | 3 is a prime number |
-| 11 | for n in range(2,10): |   | 4 |   |   |   |   |
-| 12 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 13 | if n % x == 0: | true |   |   | 0 |   |   |
-| 14 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 4 equals 2 * 2 |
-| 15 | break |   |   |   |   |   |   |
-| 16 | for n in range(2,10): |   | 5 |   |   |   |   |
-| 17 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 18 | if n % x == 0: | false |   |   | 1 |   |   |
-| 19 | for x in range(2,n): |   |   | 3 |   |   |   |
-| 20 | if n % x == 0: | false |   |   | 2 |   |   |
-| 21 | for x in range(2,n): |   |   | 4 |   |   |   |
-| 22 | if n % x == 0: | false |   |   | 1 |   |   |
-| 23 | for x in range(2,n): |   |   | '' |   |   |   |
-| 24 | else: |   |   |   |   |   |   |
-| 25 | print(n, 'is a prime number') |   |   |   |   |   | 5 is a prime number |
-| 26 | for n in range(2,10): |   | 6 |   |   |   |   |
-| 27 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 28 | if n % x == 0: | true |   |   | 0 |   |   |
-| 29 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 6 equals 2 * 3 |
-| 30 | break |   |   |   |   |   |   |
-| 31 | for n in range(2,10): |   | 7 |   |   |   |   |
-| 32 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 33 | if n % x == 0: | false |   |   | 1 |   |   |
-| 34 | for x in range(2,n): |   |   | 3 |   |   |   |
-| 35 | if n % x == 0: | false |   |   | 1 |   |   |
-| 36 | for x in range(2,n): |   |   | 4 |   |   |   |
-| 37 | if n % x == 0: | false |   |   | 3 |   |   |
-| 38 | for x in range(2,n): |   |   | 5 |   |   |   |
-| 39 | if n % x == 0: | false |   |   | 2 |   |   |
-| 40 | for x in range(2,n): |   |   | 6 |   |   |   |
-| 41 | if n % x == 0: | false |   |   | 1 |   |   |
-| 42 | for x in range(2,n): |   |   | '' |   |   |   |
-| 43 | else: |   |   |   |   |   |   |
-| 44 | print(n, 'is a prime number') |   |   |   |   |   | 7 is a prime number |
-| 45 | for n in range(2,10): |   | 8 |   |   |   |   |
-| 46 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 47 | if n % x == 0: | true |   |   | 0 |   |   |
-| 48 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 8 equals 2 * 4 |
-| 49 | break |   |   |   |   |   |   |
-| 50 | for n in range(2,10): |   | 9 |   |   |   |   |
-| 51 | for x in range(2,n): |   |   | 2 |   |   |   |
-| 52 | if n % x == 0: | false |   |   | 1 |   |   |
-| 53 | for x in range(2,n): |   |   | 3 |   |   |   |
-| 54 | if n % x == 0: | true |   |   | 0 |   |   |
-| 55 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 9 equals 3 * 3 |
-| 56 | break |   |   |   |   |   |   |
-
-</details>
 
 <details><summary>優先度付きキュー</summary>
 
@@ -683,4 +610,125 @@ for n in range(2, 10):
 | 117 | endfor |   |   |   |   |   |   |
 | 118 | return sparseMatrix |   |   |   |   | {{1,2,2,3,3,4,5},{1,2,3,4,5,4,5},{3,2,2,1,3,2,1}} |   |
   
+</details>
+
+<details><summary>Python prime numbers</summary>
+
+Pythonチュートリアル4章 for-else
+```
+for n in range(2, 10):
+    for x in range(2, n):
+        if n % x == 0:
+            print(n, 'equals', x, '*', n//x)
+            break
+    else:
+        # 因数が見つからないとループは最後まで実行される
+        print(n, 'is a prime number')
+```
+
+| # | トレース | 判定 | n | x | n % x | range(2,10) | print |
+|---|---|---|---|---|---|---|---|
+| 1 | for n in range(2,10): |   | 2 |   |   | 2,3,4,5,6,7,8,9 |   |
+| 2 | for x in range(2,n): |   |   | '' |   |   |   |
+| 3 | else: |   |   |   |   |   |   |
+| 4 | print(n, 'is a prime number') |   |   |   |   |   | 2 is a prime number |
+| 5 | for n in range(2,10): |   | 3 |   |   |   |   |
+| 6 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 7 | if n % x == 0: | false |   |   | 1 |   |   |
+| 8 | for x in range(2,n): |   |   | '' |   |   |   |
+| 9 | else: |   |   |   |   |   |   |
+| 10 | print(n, 'is a prime number') |   |   |   |   |   | 3 is a prime number |
+| 11 | for n in range(2,10): |   | 4 |   |   |   |   |
+| 12 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 13 | if n % x == 0: | true |   |   | 0 |   |   |
+| 14 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 4 equals 2 * 2 |
+| 15 | break |   |   |   |   |   |   |
+| 16 | for n in range(2,10): |   | 5 |   |   |   |   |
+| 17 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 18 | if n % x == 0: | false |   |   | 1 |   |   |
+| 19 | for x in range(2,n): |   |   | 3 |   |   |   |
+| 20 | if n % x == 0: | false |   |   | 2 |   |   |
+| 21 | for x in range(2,n): |   |   | 4 |   |   |   |
+| 22 | if n % x == 0: | false |   |   | 1 |   |   |
+| 23 | for x in range(2,n): |   |   | '' |   |   |   |
+| 24 | else: |   |   |   |   |   |   |
+| 25 | print(n, 'is a prime number') |   |   |   |   |   | 5 is a prime number |
+| 26 | for n in range(2,10): |   | 6 |   |   |   |   |
+| 27 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 28 | if n % x == 0: | true |   |   | 0 |   |   |
+| 29 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 6 equals 2 * 3 |
+| 30 | break |   |   |   |   |   |   |
+| 31 | for n in range(2,10): |   | 7 |   |   |   |   |
+| 32 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 33 | if n % x == 0: | false |   |   | 1 |   |   |
+| 34 | for x in range(2,n): |   |   | 3 |   |   |   |
+| 35 | if n % x == 0: | false |   |   | 1 |   |   |
+| 36 | for x in range(2,n): |   |   | 4 |   |   |   |
+| 37 | if n % x == 0: | false |   |   | 3 |   |   |
+| 38 | for x in range(2,n): |   |   | 5 |   |   |   |
+| 39 | if n % x == 0: | false |   |   | 2 |   |   |
+| 40 | for x in range(2,n): |   |   | 6 |   |   |   |
+| 41 | if n % x == 0: | false |   |   | 1 |   |   |
+| 42 | for x in range(2,n): |   |   | '' |   |   |   |
+| 43 | else: |   |   |   |   |   |   |
+| 44 | print(n, 'is a prime number') |   |   |   |   |   | 7 is a prime number |
+| 45 | for n in range(2,10): |   | 8 |   |   |   |   |
+| 46 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 47 | if n % x == 0: | true |   |   | 0 |   |   |
+| 48 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 8 equals 2 * 4 |
+| 49 | break |   |   |   |   |   |   |
+| 50 | for n in range(2,10): |   | 9 |   |   |   |   |
+| 51 | for x in range(2,n): |   |   | 2 |   |   |   |
+| 52 | if n % x == 0: | false |   |   | 1 |   |   |
+| 53 | for x in range(2,n): |   |   | 3 |   |   |   |
+| 54 | if n % x == 0: | true |   |   | 0 |   |   |
+| 55 | print(n, 'equals', x, '*', n//x) |   |   |   |   |   | 9 equals 3 * 3 |
+| 56 | break |   |   |   |   |   |   |
+
+</details>
+
+<details><summary>Python Fibonacci sequence</summary>
+
+
+```
+def fib(n):    # n 未満のフィボナッチ数列を出力する
+    """n 未満のフィボナッチ数列を出力する。"""
+    a, b = 0, 1
+    while a < n:
+        print(a, end=' ')
+        a, b = b, a+b
+    print()
+
+# 定義した関数を呼び出す:
+fib(2000)
+```
+
+| # | トレース | n | a | b | print(a, end=' ') | a,b | b,a+b | 判定 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | def fib(n): | 10 |   |   |   |   |   |   |
+| 2 | a, b = 0, 1 |   | 0 | 1 |   |   |   |   |
+| 3 | while a < n: |   |   |   |   |   |   | true |
+| 4 | print(a, end=' ') |   |   |   | 0 |   |   |   |
+| 5 | a, b = b, a+b |   | 1 | 1 |   | 1,1 | 1,1 |   |
+| 7 | while a < n: |   |   |   |   |   |   | true |
+| 8 | print(a, end=' ') |   |   |   | 0 1 |   |   |   |
+| 9 | a, b = b, a+b |   | 1 | 2 |   | 1,2 | 1,2 |   |
+| 11 | while a < n: |   |   |   |   |   |   | true |
+| 12 | print(a, end=' ') |   |   |   | 0 1 1 |   |   |   |
+| 13 | a, b = b, a+b |   | 2 | 3 |   | 2,3 | 2,3 |   |
+| 15 | while a < n: |   |   |   |   |   |   | true |
+| 16 | print(a, end=' ') |   |   |   | 0 1 1 2 |   |   |   |
+| 17 | a, b = b, a+b |   | 3 | 5 |   | 3,5 | 3,5 |   |
+| 19 | while a < n: |   |   |   |   |   |   | true |
+| 20 | print(a, end=' ') |   |   |   | 0 1 1 2 3 |   |   |   |
+| 21 | a, b = b, a+b |   | 5 | 8 |   | 5,8 | 5,8 |   |
+| 23 | while a < n: |   |   |   |   |   |   | true |
+| 24 | print(a, end=' ') |   |   |   | 0 1 1 2 3 5 |   |   |   |
+| 25 | a, b = b, a+b |   | 8 | 13 |   | 8,13 | 8,13 |   |
+| 27 | while a < n: |   |   |   |   |   |   | true |
+| 28 | print(a, end=' ') |   |   |   | 0 1 1 2 3 5 8 |   |   |   |
+| 29 | a, b = b, a+b |   | 13 | 21 |   | 13,21 | 13,21 |   |
+| 31 | while a < n: |   |   |   |   |   |   | false |
+| 32 |print()   |   |   |   |   |   |   |   |
+
 </details>

@@ -9,6 +9,12 @@
 
 <details><summary>Python_study </summary>
 
+2026-12-1
+- フィボナッチ数列トレース
+  - 間違えたところ
+  - pythonはインデントの深さでどのブロックに属するか決まるので while と同じ階層にある print() は、while 終了後に1度だけ実行される。今回 while の中で繰り返してしまったので削除した。
+[Python Fibonacci sequence trace](/trace.md)
+
 2026-11-28
 - Python 3.15をインストールし、venvで環境を作り直した（VS Code）
 - Python3.15.2公式チュートリアル 2章〜4章（passまで）
