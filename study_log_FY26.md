@@ -9,6 +9,51 @@
 
 <details><summary>Python_study </summary>
 
+2026-12-13
+
+ミニアプリ作成に着手。Slack 連携と SQLite の保存まで。
+slackフォームでタイムログ入力したら、パイチャート学習ログを学習仲間とシェアできるようにしたい
+
+#### 1. Slack 接続（Bolt for Python）
+参考: [Bolt for Python 公式ドキュメント](https://docs.slack.dev/tools/bolt-python/creating-an-app)
+
+**できたこと**
+- メッセージ投稿
+- スラッシュコマンド（`/w`）
+- ユーザーID（`user_id`）の取得
+
+**学んだこと**
+- `if __name__ == "__main__":` は Java の main メソッドにあたる。実行処理はファイル末尾に一度だけ書く
+- 他ファイルの関数は `from ファイル名 import 関数名` で読み込む
+
+**Slack から受け取ったデータを DB に保存する流れ**
+1. `db.py` に INSERT する関数を書く
+
+```python
+def add_user(slack_id):
+    conn = sqlite3.connect('graphdia.db')
+    c = conn.cursor()
+    c.execute(
+        "INSERT INTO users (slack_id) VALUES (?)", (slack_id,)
+    )
+    conn.commit()
+    c.close()
+```
+
+2. `slack.py` から呼び出す
+
+```python
+add_user(command["user_id"])
+```
+
+#### 2. SQLite 接続
+- `CREATE TABLE` と `INSERT` を実装
+- commit()はcursorの中にないので connectから探す必要がある
+- JavaEE の DAO に近い感覚。関数ごとに接続の開始と終了、例外処理が必要
+- Java と違って複数のクラスを書かなくてよいので、直感的で楽しい
+- 参考：[Python SQLite接続](https://docs.python.org/ja/3.5/library/sqlite3.html#sqlite-and-python-types)
+
+
 2026-12-1
 - フィボナッチ数列トレース
   - 間違えたところ
