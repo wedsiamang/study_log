@@ -9,7 +9,12 @@
 
 <details><summary>Python_study </summary>
 
-2026-12-13
+**2026-12-17**
+
+ミニアプリ作成 [slack bolt matplotlib python study](https://github.com/wedsiamang/slack_activity_pie_chart_python/tree/main)
+
+
+**2026-12-13**
 
 ミニアプリ作成に着手。Slack 連携と SQLite の保存まで。
 slackフォームでタイムログ入力したら、パイチャート学習ログを学習仲間とシェアできるようにしたい
