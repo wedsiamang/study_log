@@ -11,39 +11,40 @@
 
 **2026-12-20**
 
-Graphdia Python. 
-24hメモリをつけ、1日の同じユーザーの投稿を投稿時刻に添い一つの円グラフに表示できるようになった。  
+Graphdia Python ミニアプリ8割完成  
+[slack bolt matplotlib python study](https://github.com/wedsiamang/slack_activity_pie_chart_python/tree/main). 
+24hメモリやラベルやカラーをつけ、1日の同じユーザーの投稿を投稿時刻に添い一つの円グラフに集約表示できるようになった。  
 
 1. モーダル.  
-・ポイント: 各blockに block_id、要素に action_id を付けて、values[block_id][action_id] で値を取り出す.  
-・詰まった点: json からデータを探す。block_id が無くてキーが合わない。timepicker の initial_time に日付を入れていた。today_str がアプリ起動時に固定されていたので書く位置を関数の中に変更、関数を呼ばれるたびにtodayが更新されるようになった.  
-・参考: https://docs.slack.dev/tools/bolt-python/ja-jp/concepts/opening-modals
+各blockに block_id、要素に action_id を付けて、values[block_id][action_id] で値を取り出す.  
+json からデータを探す。block_id が無くてキーが合わない。timepicker の initial_time に日付を入れていた。today_str がアプリ起動時に固定されていたので書く位置を関数の中に変更、関数を呼ばれるたびにtodayが更新されるようになった.  
+- 参考: https://docs.slack.dev/tools/bolt-python/ja-jp/concepts/opening-modals
 
 2. データベース.  
-・ポイント: 「登録 → find_id → その結果を user_id に入れる」の順番。ORDER BY start_time.   
-・詰まった点: CREATE TABLE IF NOT EXISTS は古いテーブルを作り直さない。UNIQUE(user_id, date) の残り。fetchAll は小文字に注意。1回目だけ user_id が None。アプリの二重起動（num_connections）このトラブルばかり.   
-・参考: https://docs.python.org/ja/3/library/sqlite3.html
+「登録 → find_id → その結果を user_id に入れる」の順番。ORDER BY start_timeで、時系列で投稿しなくても、dbでソートされエラーが出なくなる。.   
+CREATE TABLE IF NOT EXISTS は古いテーブルを作り直さない。UNIQUE(user_id, date) の残り。fetchAll はfetchall が正しい。小文字に注意。アプリの二重起動（num_connections）このトラブルばかり.初回投稿が空白グラフになるのは、フォームデータinsert前に1つのパイチャートのuser_idをselectしていなかったから。メソッドを呼ぶ順番に気をつける。   
+- 参考: https://docs.python.org/ja/3/library/sqlite3.html
 
 3. カラーとサイズ.  
-・ポイント: 空白時間帯にも色を指定して sizes に入れ、合計を1440分にするとよい。色は1件につき1回 append。figsize、savefig(bbox_inches="tight", transparent=True)で、グラフが大きく、背景色を透明にできた.   
-・詰まった点: range(color_index) が0回しか回らず全部白になった。ネストfor は使わなくていい.   
-・参考: https://matplotlib.org/stable/users/explain/colors/colors.html
+ dbに入っているstart,endtimeを分に変換し、 sizes に配列として入れる。matplotの仕様上、C{番号}で色は自動登録され、colorsも同様1件につき1回append。1440-endtimeの空白時間をappendすることで、合計1440分で1周になる。figsize、savefig(bbox_inches="tight", transparent=True)で、グラフが大きく、背景色を透明にできた.   
+ネスト for range(color_index) が0回しか回らず全部白になった。ネストfor は使わなくていい.   
+- 参考: https://matplotlib.org/stable/users/explain/colors/colors.html
 
 4. ラベル.  
-・ポイント: f"{subject}\n{(e-s)/60:.1f}h" で教科と時間をdurationで表示。labeldistance で内側に置く。textprops はjsonで渡す 1fとは.   
-・詰まった点: textprops を2回書いて SyntaxError.   
-・参考: https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.pie.html
+ f"{subject}\n{(e-s)/60:.1f}h" で教科と時間をdurationで表示。labeldistance で内側に置く。textprops はjsonで渡す .1fとは定型分でよくわからないが。  
+- 参考: https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.pie.html
 
 5. ax.text（目盛り）.  
-・ポイント: 3時間、45度間隔のメモリを付ける、90はグラフをトップから開始、マイナスにすることで時計回りに配置。1時間が15度、  cos(x座標) と sin(y座標) でsin45=cos45=√2分の1=45度間隔で配置する。1.15を掛けるとメモリを円の外側に配置できる.     
-・とても詰まった点: ax.pieを呼ぶ前に処理を書いていたため UnboundLocalError。関数の外にもfor文を書いて良い.   
-・参考: https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.text.html
-       https://www.try-it.jp/chapters-6150/sections-6151/lessons-6168/
+3時間、45度間隔のメモリを付けることを考えた。資料を参照して、90はグラフをトップから開始、マイナスにすることで時計回りに配置。1時間が15度、radiansに変換した値からmath.cos(x座標) と math.sin(y座標) の座標を出す。sin45=cos45=√2分の1=45度間隔で配置ができることになる。1.15を掛けるとメモリを円の外側に配置できる.
+ax.pieを呼ぶ前に処理を書いていたため UnboundLocalError。pythonは関数の外にもfor文を書いて良いらしい.   
+- https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.text.html
+- https://anagraft.com/column/articleID=638/
+- https://www.try-it.jp/chapters-6150/sections-6151/lessons-6168/
 
 6. ack.  
-・ポイント: Slackは3秒以内に応答が無いと再送する。入力チェックをしてから ack() を1回だけ呼ぶ.   
-・詰まった点: ack を関数の中で２度書き呼ぶことはできない.   
-・参考: https://docs.slack.dev/tools/bolt-python/ja-jp/concepts/acknowledge
+Slackは3秒以内に応答が無いと再送する。入力チェックをしてから ack() を1回だけ呼ぶ.   
+ack を関数の中で２度書き呼ぶことはできない.   
+- https://docs.slack.dev/tools/bolt-python/ja-jp/concepts/acknowledge
 
 ---
 
