@@ -11,7 +11,8 @@
 
 **2026-12-21**
 
-EC2にデプロイ、slackbotを常時稼働. 
+EC2にデプロイ、slackbotを常時稼働.  
+作業時間：AIに教わりながら2時間.  
 [README](https://github.com/wedsiamang/slack_activity_pie_chart_python/blob/main/README.md)
 
 ---
