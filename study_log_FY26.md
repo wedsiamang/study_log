@@ -9,6 +9,13 @@
 
 <details><summary>Python_study </summary>
 
+**2026-12-21**
+
+EC2にデプロイ、slackbotを常時稼働. 
+[README](https://github.com/wedsiamang/slack_activity_pie_chart_python/blob/main/README.md)
+
+---
+
 **2026-12-20**
 
 Graphdia Python ミニアプリ8割完成  
